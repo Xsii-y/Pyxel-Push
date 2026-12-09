@@ -3,14 +3,16 @@ import pyxel
 TILE = 16
 
 level_lines = [
-    "###################",
-    "#                 #",
-    "#                 #",
-    "#     @           #",
-    "#        .        #",
-    "#   $             #",
-    "#                 #",
-    "###################",
+    "##########",
+    "#        #",
+    "#  @     #",
+    "#        #",
+    "#   $    #",
+    "#        #",
+    "#     .  #",
+    "#        #",
+    "#        #",
+    "##########",
 ]
 
 
@@ -28,8 +30,12 @@ def load_grid(lines):
 
 # afficher la grille
 def display_grid(grid):
-    for line in grid:  # Pour chaque ligne dans la grille
-        print("".join(line))  # afficher les lignes sans les crochet et virgule
+    for y in range(len(grid)):
+        line = grid[y]
+        for x in range(len(line)):
+            char = line[x]
+            if char == "#":
+                draw_wall(x, y)
 
 
 def get_dir(input):
@@ -96,21 +102,8 @@ def move(grid, x, y, dx, dy):
     return x, y
 
 
-def draw_wall(col, row):
-    pyxel.rect(x=col * TILE, y=48 + row * TILE, w=TILE, h=TILE, col=pyxel.COLOR_LIME)
-
-
-def draw_cases(char, col, row):
-    x_pixel = col * TILE
-    y_pixel = 48 + row * TILE
-    pyxel.text(x_pixel, y_pixel, char, pyxel.COLOR_ORANGE)
-
-
-def draw_grid(grid):
-    for row in range(len(grid)):
-        for col in range(len(grid[row])):
-            char = grid[row][col]
-            draw_cases(char, col, row)
+def draw_wall(x, y):
+    pyxel.rect(x * TILE, 16 + y * TILE, TILE, TILE, pyxel.COLOR_LIME)
 
 
 def update():
@@ -120,7 +113,7 @@ def update():
 def draw():
     pyxel.cls(pyxel.COLOR_CYAN)
     pyxel.text(4, 6, "NIVEAU 1/3", pyxel.COLOR_WHITE)
-    draw_wall(3, 1)
+    display_grid(grid)
 
 
 # === main ===
@@ -128,5 +121,5 @@ player_x = 6
 player_y = 3
 grid = load_grid(level_lines)
 
-pyxel.init(320, 176)
+pyxel.init(160, 176)
 pyxel.run(update, draw)
