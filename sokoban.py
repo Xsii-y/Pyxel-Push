@@ -27,7 +27,12 @@ def load_grid(lines):
     return grid 
 
 
+#afficher la grille
+def display_grid(grid):
+    for line in grid: #Pour chaque ligne dans la grille
+        print("".join(line)) #afficher les lignes sans les crochet et virgule
 
-        
+
+
 
             
