@@ -1,3 +1,7 @@
+import pyxel
+
+TILE = 16
+
 level_lines = [
     "###################",
     "#                 #",
@@ -92,12 +96,37 @@ def move(grid, x, y, dx, dy):
     return x, y
 
 
+def draw_wall(col, row):
+    pyxel.rect(x=col * TILE, y=48 + row * TILE, w=TILE, h=TILE, col=pyxel.COLOR_LIME)
+
+
+def draw_cases(char, col, row):
+    x_pixel = col * TILE
+    y_pixel = 48 + row * TILE
+    pyxel.text(x_pixel, y_pixel, char, pyxel.COLOR_ORANGE)
+
+
+def draw_grid(grid):
+    for row in range(len(grid)):
+        for col in range(len(grid[row])):
+            char = grid[row][col]
+            draw_cases(char, col, row)
+
+
+def update():
+    pass
+
+
+def draw():
+    pyxel.cls(pyxel.COLOR_CYAN)
+    pyxel.text(4, 6, "NIVEAU 1/3", pyxel.COLOR_WHITE)
+    draw_wall(3, 1)
+
+
 # === main ===
 player_x = 6
 player_y = 3
-
 grid = load_grid(level_lines)
-while True:
-    display_grid(grid)
-    dx, dy = get_dir(input("> "))
-    player_x, player_y = move(grid, player_x, player_y, dx, dy)
+
+pyxel.init(320, 176)
+pyxel.run(update, draw)
