@@ -43,12 +43,6 @@ def get_dir(input):
     return dir
 
 
-# regarde si la case dans la direction dir est libre
-def can_move(grid, x, y, dx, dy):
-    dx, dy = dir
-    return grid[y + dy][x + dx] in [" ", "."]
-
-
 # déplace le player dans la direction dir
 def move(grid, x, y, dx, dy):
 
@@ -58,6 +52,7 @@ def move(grid, x, y, dx, dy):
 
     # on regarde la destination
     match grid[target_y][target_x]:
+        # si c'est un espace vide
         case " ":
             grid[target_y][target_x] = "@"
             if grid[y][x] == "@":
@@ -65,6 +60,8 @@ def move(grid, x, y, dx, dy):
             elif grid[y][x] == "+":
                 grid[y][x] = "."
             x, y = target_x, target_y
+
+        # si c'est une cible
         case ".":
             grid[target_y][target_x] = "+"
             if grid[y][x] == "@":
@@ -72,6 +69,25 @@ def move(grid, x, y, dx, dy):
             elif grid[y][x] == "+":
                 grid[y][x] = "."
             x, y = target_x, target_y
+
+        # si c'est une caisse
+        case "$":
+            if grid[target_y + dy][target_x + dx] == " ":
+                grid[target_y + dy][target_x + dx] = "$"
+                grid[target_y][target_x] = "@"
+                if grid[y][x] == "@":
+                    grid[y][x] = " "
+                elif grid[y][x] == "+":
+                    grid[y][x] = "."
+                x, y = target_x, target_y
+            elif grid[target_y + dy][target_x + dx] == ".":
+                grid[target_y + dy][target_x + dx] = "*"
+                grid[target_y][target_x] = "@"
+                if grid[y][x] == "@":
+                    grid[y][x] = " "
+                elif grid[y][x] == "+":
+                    grid[y][x] = "."
+                x, y = target_x, target_y
 
     return x, y
 
