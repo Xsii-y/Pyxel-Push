@@ -36,6 +36,12 @@ def display_grid(grid):
             char = line[x]
             if char == "#":
                 draw_wall(x, y)
+            elif char == ".":
+                draw_target(x, y)
+            elif char == "$":
+                draw_crate(x, y)
+            elif char == "@":
+                draw_player(x, y)
 
 
 def get_dir(input):
@@ -105,6 +111,16 @@ def move(grid, x, y, dx, dy):
 def draw_wall(x, y):
     pyxel.rect(x * TILE, 16 + y * TILE, TILE, TILE, pyxel.COLOR_LIME)
 
+
+def draw_target(x, y):
+    pyxel.circb(x * TILE + 8, 16 + y * TILE + 8, 5, pyxel.COLOR_PURPLE )
+
+
+def draw_crate(x, y):
+    pyxel.rect(x * TILE + 2, 16 + y * TILE + 2, 12, 12 , pyxel.COLOR_RED)
+
+def draw_player(x, y):
+    pyxel.circ(x * TILE + 8, 16 + y * TILE + 8, 6, pyxel.COLOR_PINK)
 
 def update():
     pass
