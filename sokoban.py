@@ -2,6 +2,13 @@ import pyxel
 
 TILE = 16
 
+state = {
+    "move": 0
+
+
+
+}
+
 level_lines = [
     "##########",
     "#        #",
@@ -145,6 +152,7 @@ def update():
 
 def draw():
     pyxel.cls(pyxel.COLOR_CYAN)
+    pyxel.text(100, 6, str(state["move"]), pyxel.COLOR_WHITE)
     pyxel.text(4, 6, "NIVEAU 1/3", pyxel.COLOR_WHITE)
     display_grid(grid)
 
