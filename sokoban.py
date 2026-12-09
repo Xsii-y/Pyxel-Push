@@ -56,21 +56,6 @@ def display_grid(grid):
                 draw_player(x, y)
 
 
-def get_dir(input):
-    dir = (0, 0)
-    match input:
-        case "z":
-            dir = (0, -1)
-        case "s":
-            dir = (0, 1)
-        case "q":
-            dir = (-1, 0)
-        case "d":
-            dir = (1, 0)
-
-    return dir
-
-
 # déplace le player dans la direction dir
 def move(grid, x, y, dx, dy):
 
@@ -125,23 +110,44 @@ def draw_wall(x, y):
 
 
 def draw_target(x, y):
-    pyxel.circb(x * TILE + 8, 16 + y * TILE + 8, 5, pyxel.COLOR_PURPLE )
+    pyxel.circb(x * TILE + 8, 16 + y * TILE + 8, 5, pyxel.COLOR_PURPLE)
 
 
 def draw_crate(x, y):
-    pyxel.rect(x * TILE + 2, 16 + y * TILE + 2, 12, 12 , pyxel.COLOR_RED)
+    pyxel.rect(x * TILE + 2, 16 + y * TILE + 2, 12, 12, pyxel.COLOR_RED)
 
 
 def draw_crate_place(x, y):
-    pyxel.rect(x * TILE + 2, 16 + y * TILE + 2, 12, 12 , pyxel.COLOR_GREEN)
+    pyxel.rect(x * TILE + 2, 16 + y * TILE + 2, 12, 12, pyxel.COLOR_GREEN)
 
 
 def draw_player(x, y):
     pyxel.circ(x * TILE + 8, 16 + y * TILE + 8, 6, pyxel.COLOR_PINK)
 
 
+def get_player(grid):
+    for y in range(len(grid)):
+        line = grid[y]
+        for x in range(len(line)):
+            if line[x] == "@":
+                return (x, y)
+
+
 def update():
-    pass
+    global player_x
+    global player_y
+
+    if pyxel.btnp(pyxel.KEY_UP):
+        player_x, player_y = move(grid, player_x, player_y, 0, -1)
+
+    elif pyxel.btnp(pyxel.KEY_DOWN):
+        player_x, player_y = move(grid, player_x, player_y, 0, 1)
+
+    elif pyxel.btnp(pyxel.KEY_LEFT):
+        player_x, player_y = move(grid, player_x, player_y, -1, 0)
+
+    elif pyxel.btnp(pyxel.KEY_RIGHT):
+        player_x, player_y = move(grid, player_x, player_y, 1, 0)
 
 
 def draw():
@@ -152,9 +158,8 @@ def draw():
 
 
 # === main ===
-player_x = 6
-player_y = 3
 grid = load_grid(level_lines)
+player_x, player_y = get_player(grid)
 
 pyxel.init(160, 176)
 pyxel.run(update, draw)
