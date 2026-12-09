@@ -29,7 +29,7 @@ def display_grid(grid):
 
 
 def get_dir(input):
-    dir = (None, None)
+    dir = (0, 0)
     match input:
         case "z":
             dir = (0, -1)
@@ -41,3 +41,47 @@ def get_dir(input):
             dir = (1, 0)
 
     return dir
+
+
+# regarde si la case dans la direction dir est libre
+def can_move(grid, x, y, dx, dy):
+    dx, dy = dir
+    return grid[y + dy][x + dx] in [" ", "."]
+
+
+# déplace le player dans la direction dir
+def move(grid, x, y, dx, dy):
+
+    # on calcule les coordonées de la destination
+    target_x = x + dx
+    target_y = y + dy
+
+    # on regarde la destination
+    match grid[target_y][target_x]:
+        case " ":
+            grid[target_y][target_x] = "@"
+            if grid[y][x] == "@":
+                grid[y][x] = " "
+            elif grid[y][x] == "+":
+                grid[y][x] = "."
+            x, y = target_x, target_y
+        case ".":
+            grid[target_y][target_x] = "+"
+            if grid[y][x] == "@":
+                grid[y][x] = " "
+            elif grid[y][x] == "+":
+                grid[y][x] = "."
+            x, y = target_x, target_y
+
+    return x, y
+
+
+# === main ===
+player_x = 6
+player_y = 3
+
+grid = load_grid(level_lines)
+while True:
+    display_grid(grid)
+    dx, dy = get_dir(input("> "))
+    player_x, player_y = move(grid, player_x, player_y, dx, dy)
