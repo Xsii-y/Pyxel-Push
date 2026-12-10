@@ -1,3 +1,5 @@
+import pyxel
+
 level_lines = [
         "####################",
         "#                  #",
