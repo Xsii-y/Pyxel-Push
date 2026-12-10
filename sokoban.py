@@ -11,14 +11,14 @@ state = {
 
 level_lines = [
     "##########",
-    "#        #",
+    "#    #   #",
     "#  @     #",
-    "#        #",
+    "#       ##",
     "#   $    #",
-    "#        #",
-    "#     .  #",
-    "#        #",
-    "#        #",
+    "#   ###  #",
+    "##    .  #",
+    "#   #    #",
+    "#   #    #",
     "##########",
 ]
 
@@ -110,11 +110,11 @@ def draw_wall(x, y):
 
 
 def draw_target(x, y):
-    pyxel.circb(x * TILE + 8, 16 + y * TILE + 8, 5, pyxel.COLOR_PURPLE)
+    pyxel.circb(x * TILE + 8, 16 + y * TILE + 8, 5, pyxel.COLOR_LIME)
 
 
 def draw_crate(x, y):
-    pyxel.rect(x * TILE + 2, 16 + y * TILE + 2, 12, 12, pyxel.COLOR_RED)
+    pyxel.rect(x * TILE + 2, 16 + y * TILE + 2, 12, 12, pyxel.COLOR_WHITE)
 
 
 def draw_crate_place(x, y):
@@ -151,8 +151,8 @@ def update():
 
 
 def draw():
-    pyxel.cls(pyxel.COLOR_CYAN)
-    pyxel.text(100, 6, str(state["move"]), pyxel.COLOR_WHITE)
+    pyxel.cls(pyxel.COLOR_DARK_BLUE)
+    pyxel.text(100, 6, str(state["move"]), pyxel.COLOR_YELLOW)
     pyxel.text(4, 6, "NIVEAU 1/3", pyxel.COLOR_WHITE)
     display_grid(grid)
 
