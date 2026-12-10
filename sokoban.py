@@ -1,9 +1,13 @@
 import pyxel
 
 TILE = 16
+
+levels = ["niveau1.txt", "niveau2.txt", "niveau3.txt"]
+
 state = {
     "move": 0,
-    "completed": False
+    "completed": False,
+    "current_level": 0
 
 
 }
@@ -197,15 +201,23 @@ def update():
 
     if old_x != player_x or old_y != player_y:
         state["move"] += 1
+
     if is_completed(grid):
         state["completed"] = True
 
     if pyxel.btnp(pyxel.KEY_R):
-        grid = load_level("niveau1.txt")
+        grid = load_level(levels[state["current_level"]])
         player_x, player_y = get_player(grid)
         state["move"] = 0
         state["completed"] = False
 
+    if pyxel.btnp(pyxel.KEY_RETURN) and state["completed"]:
+        if state["current_level"] < len(levels) - 1:
+            state["current_level"] += 1
+            grid = load_level(levels[state["current_level"]])
+            player_x, player_y = get_player(grid)
+            state["move"] = 0
+            state["completed"] = False
 
 
 def draw():
@@ -213,17 +225,19 @@ def draw():
     # Bandeau supérieur (HUD)
     pyxel.rect(0, 0, 160, 15, pyxel.COLOR_BLACK)
     pyxel.line(0, 15, 160, 15, pyxel.COLOR_CYAN)
-    pyxel.text(70, 6, str(state["move"]), pyxel.COLOR_YELLOW)
-    pyxel.text(4, 6, "NIVEAU 1/3", pyxel.COLOR_WHITE)
-    pyxel.text(90, 6, "R:reset Esc:quit", pyxel.COLOR_WHITE)
+    pyxel.text(50, 6, str(state["move"]), pyxel.COLOR_YELLOW)
+    pyxel.text(4, 6, f"NIVEAU {state['current_level'] + 1}/3", pyxel.COLOR_WHITE)
+    pyxel.text(60, 6, "R:reset Esc:quit ENT:next", pyxel.COLOR_WHITE)
     display_grid(grid)
     if state["completed"]:
         pyxel.text(50, 80, "NIVEAU TERMINE !", pyxel.COLOR_YELLOW)
-        pyxel.text(20, 90, "Appuyez sur R pour recommencer", pyxel.COLOR_YELLOW)    
+        pyxel.text(20, 90, "Appuyez sur R pour recommencer", pyxel.COLOR_YELLOW)
+    if state["current_level"] == len(levels) - 1 and state["completed"]:
+        pyxel.text(20, 100, "Vous avez terminé tous les niveaux !", pyxel.COLOR_YELLOW)    
 
 
 # === main ===
-grid = load_level("niveau1.txt")
+grid = load_level(levels[state["current_level"]])
 player_x, player_y = get_player(grid)
 
 pyxel.init(160, 176, title="Sokoban")
