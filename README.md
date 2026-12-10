@@ -5,8 +5,8 @@ Un Sokoban en Python avec la bibliothèque Pyxel, réalisé dans le cadre du pro
 ## Groupe
 
 - Alexandre (Xsii-y)
-- Vincent
-- Clément
+- Vincent (Bhecil)
+- Clément (Clement-Hatchikian-05)
 
 ## Description
 
