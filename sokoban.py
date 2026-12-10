@@ -3,13 +3,11 @@ from importlib.resources import path
 import pyxel
 
 TILE = 16
-
 state = {
     "move": 0
 
 
-
-}
+    }
 
 level_lines = [
     "##########",
@@ -49,6 +47,9 @@ def display_grid(grid):
     for y in range(len(grid)):
         line = grid[y]
         for x in range(len(line)):
+            # Dessine toujours le sol en premier
+            draw_floor(x, y)
+            
             char = line[x]
             if char == "#":
                 draw_wall(x, y)
@@ -113,17 +114,47 @@ def move(grid, x, y, dx, dy):
 
     return x, y
 
+def draw_floor(x, y):
+    px, py = x * TILE, 16 + y * TILE
+    # Effet damier subtil
+    color = pyxel.COLOR_NAVY if (x + y) % 2 == 0 else pyxel.COLOR_DARK_BLUE
+    pyxel.rect(px, py, TILE, TILE, color)
+    # Petit point décoratif au centre de la dalle
+    pyxel.pset(px + 8, py + 8, pyxel.COLOR_PURPLE)
 
 def draw_wall(x, y):
-    pyxel.rect(x * TILE, 16 + y * TILE, TILE, TILE, pyxel.COLOR_ORANGE)
+    px, py = x * TILE, 16 + y * TILE
+    # Base de la brique
+    pyxel.rect(px, py, TILE, TILE, pyxel.COLOR_ORANGE)
+    # Reflet haut et gauche (3D)
+    pyxel.line(px, py, px + TILE - 1, py, pyxel.COLOR_YELLOW)
+    pyxel.line(px, py, px, py + TILE - 1, pyxel.COLOR_YELLOW)
+    # Ombre bas et droite
+    pyxel.line(px, py + TILE - 1, px + TILE - 1, py + TILE - 1, pyxel.COLOR_RED)
+    pyxel.line(px + TILE - 1, py, px + TILE - 1, py + TILE - 1, pyxel.COLOR_RED)
+    # Joints de briques
+    pyxel.line(px + 1, py + 7, px + TILE - 2, py + 7, pyxel.COLOR_BROWN)
+    pyxel.line(px + 7, py + 1, px + 7, py + 7, pyxel.COLOR_BROWN)
+    pyxel.line(px + 12, py + 8, px + 12, py + TILE - 2, pyxel.COLOR_BROWN)
 
 
 def draw_target(x, y):
-    pyxel.circb(x * TILE + 8, 16 + y * TILE + 8, 5, pyxel.COLOR_LIME)
+    cx, cy = x * TILE + 8, 16 + y * TILE + 8
+    pyxel.circb(cx, cy, 6, pyxel.COLOR_CYAN)
+    pyxel.circb(cx, cy, 4, pyxel.COLOR_LIME)
+    pyxel.circ(cx, cy, 1, pyxel.COLOR_WHITE)
 
 
 def draw_crate(x, y):
-    pyxel.rect(x * TILE + 2, 16 + y * TILE + 2, 12, 12, pyxel.COLOR_WHITE)
+    px, py = x * TILE + 2, 16 + y * TILE + 2
+    # Cadre bois foncé
+    pyxel.rect(px, py, 12, 12, pyxel.COLOR_BROWN)
+    # Intérieur bois clair
+    pyxel.rect(px + 1, py + 1, 10, 10, pyxel.COLOR_PEACH)
+    # Traverse diagonale + bordure
+    pyxel.rectb(px + 2, py + 2, 8, 8, pyxel.COLOR_ORANGE)
+    pyxel.line(px + 2, py + 2, px + 9, py + 9, pyxel.COLOR_ORANGE)
+    pyxel.line(px + 9, py + 2, px + 2, py + 9, pyxel.COLOR_ORANGE)
 
 
 def draw_crate_place(x, y):
@@ -131,7 +162,14 @@ def draw_crate_place(x, y):
 
 
 def draw_player(x, y):
-    pyxel.circ(x * TILE + 8, 16 + y * TILE + 8, 6, pyxel.COLOR_PINK)
+    cx, cy = x * TILE + 8, 16 + y * TILE + 8
+    # Contour
+    pyxel.circ(cx, cy, 6, pyxel.COLOR_RED)
+    # Corps principal
+    pyxel.circ(cx, cy, 5, pyxel.COLOR_PINK)
+    # Yeux
+    pyxel.pset(cx - 2, cy - 1, pyxel.COLOR_BLACK)
+    pyxel.pset(cx + 2, cy - 1, pyxel.COLOR_BLACK)
 
 
 def get_player(grid):
@@ -160,7 +198,10 @@ def update():
 
 
 def draw():
-    pyxel.cls(pyxel.COLOR_DARK_BLUE)
+    pyxel.cls(pyxel.COLOR_BLACK)
+    # Bandeau supérieur (HUD)
+    pyxel.rect(0, 0, 160, 15, pyxel.COLOR_BLACK)
+    pyxel.line(0, 15, 160, 15, pyxel.COLOR_CYAN)
     pyxel.text(100, 6, str(state["move"]), pyxel.COLOR_YELLOW)
     pyxel.text(4, 6, "NIVEAU 1/3", pyxel.COLOR_WHITE)
     display_grid(grid)
@@ -170,5 +211,5 @@ def draw():
 grid = load_grid(level_lines)
 player_x, player_y = get_player(grid)
 
-pyxel.init(160, 176)
+pyxel.init(160, 176, title="Sokoban")
 pyxel.run(update, draw)
