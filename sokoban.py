@@ -4,13 +4,7 @@ TILE = 16
 
 levels = ["niveau1.txt", "niveau2.txt", "niveau3.txt"]
 
-state = {
-    "move": 0,
-    "completed": False,
-    "current_level": 0
-
-
-}
+state = {"move": 0, "completed": False, "current_level": 2}
 
 
 def load_level(path):
@@ -40,7 +34,7 @@ def display_grid(grid):
         for x in range(len(line)):
             # Dessine toujours le sol en premier
             draw_floor(x, y)
-            
+
             char = line[x]
             if char == "#":
                 draw_wall(x, y)
@@ -105,6 +99,7 @@ def move(grid, x, y, dx, dy):
 
     return x, y
 
+
 def draw_floor(x, y):
     px, py = x * TILE, 16 + y * TILE
     # Effet damier subtil
@@ -112,6 +107,7 @@ def draw_floor(x, y):
     pyxel.rect(px, py, TILE, TILE, color)
     # Petit point décoratif au centre de la dalle
     pyxel.pset(px + 8, py + 8, pyxel.COLOR_PURPLE)
+
 
 def draw_wall(x, y):
     px, py = x * TILE, 16 + y * TILE
@@ -179,7 +175,7 @@ def is_completed(grid):
                 return False
     return True
 
-        
+
 def update():
     global player_x
     global player_y
@@ -227,13 +223,14 @@ def draw():
     pyxel.line(0, 15, 160, 15, pyxel.COLOR_CYAN)
     pyxel.text(50, 6, str(state["move"]), pyxel.COLOR_YELLOW)
     pyxel.text(4, 6, f"NIVEAU {state['current_level'] + 1}/3", pyxel.COLOR_WHITE)
-    pyxel.text(60, 6, "R:reset Esc:quit ENT:next", pyxel.COLOR_WHITE)
+    pyxel.text(92, 6, "R:reset Esc:quit", pyxel.COLOR_WHITE)
     display_grid(grid)
+
     if state["completed"]:
         pyxel.text(50, 80, "NIVEAU TERMINE !", pyxel.COLOR_YELLOW)
-        pyxel.text(20, 90, "Appuyez sur R pour recommencer", pyxel.COLOR_YELLOW)
+        pyxel.text(20, 90, "Appuyez sur ENTREE pour continuer", pyxel.COLOR_YELLOW)
     if state["current_level"] == len(levels) - 1 and state["completed"]:
-        pyxel.text(20, 100, "Vous avez terminé tous les niveaux !", pyxel.COLOR_YELLOW)    
+        pyxel.text(20, 100, "Vous avez termine tous les niveaux !", pyxel.COLOR_YELLOW)
 
 
 # === main ===
