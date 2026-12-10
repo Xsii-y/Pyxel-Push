@@ -1,32 +1,17 @@
-from importlib.resources import path
-
 import pyxel
 
 TILE = 16
 state = {
     "move": 0
 
-
-    }
-
-level_lines = [
-    "##########",
-    "#    #   #",
-    "#  @     #",
-    "#       ##",
-    "#   $    #",
-    "#   ###  #",
-    "##    .  #",
-    "#   #    #",
-    "#   #    #",
-    "##########",
-]
+}
 
 
 def load_level(path):
     with open(path, "r", encoding="utf-8") as f:
-        lines = f.readlines()
-        print(repr(lines[0]))
+        lines = []
+        for line in f:
+            lines.append(line.rstrip("\n"))
     return load_grid(lines)
 
 
@@ -208,7 +193,7 @@ def draw():
 
 
 # === main ===
-grid = load_grid(level_lines)
+grid = load_level("niveau1.txt")
 player_x, player_y = get_player(grid)
 
 pyxel.init(160, 176, title="Sokoban")
