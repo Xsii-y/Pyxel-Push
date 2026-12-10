@@ -168,6 +168,9 @@ def get_player(grid):
 def update():
     global player_x
     global player_y
+    global grid
+    old_x = player_x
+    old_y = player_y
 
     if pyxel.btnp(pyxel.KEY_UP):
         player_x, player_y = move(grid, player_x, player_y, 0, -1)
@@ -180,6 +183,15 @@ def update():
 
     elif pyxel.btnp(pyxel.KEY_RIGHT):
         player_x, player_y = move(grid, player_x, player_y, 1, 0)
+
+    if old_x != player_x or old_y != player_y:
+        state["move"] += 1
+
+    if pyxel.btnp(pyxel.KEY_R):
+        grid = load_level("niveau1.txt")
+        player_x, player_y = get_player(grid = load_level("niveau1.txt"))
+        state["move"] = 0
+
 
 
 def draw():
