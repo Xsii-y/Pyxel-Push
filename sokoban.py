@@ -4,7 +4,7 @@ TILE = 16
 
 levels = ["niveau1.txt", "niveau2.txt", "niveau3.txt"]
 
-state = {"move": 0, "completed": False, "current_level": 2}
+state = {"turns": 0, "completed": False, "current_level": 0}
 
 
 def load_level(path):
@@ -28,7 +28,7 @@ def load_grid(lines):
 
 
 # afficher la grille
-def display_grid(grid):
+def draw_grid(grid):
     for y in range(len(grid)):
         line = grid[y]
         for x in range(len(line)):
@@ -159,6 +159,14 @@ def draw_player(x, y):
     pyxel.pset(cx + 2, cy - 1, pyxel.COLOR_BLACK)
 
 
+def draw_HUD():
+    pyxel.rect(0, 0, 160, 15, pyxel.COLOR_BLACK)
+    pyxel.line(0, 15, 160, 15, pyxel.COLOR_CYAN)
+    pyxel.text(50, 6, str(state["turns"]), pyxel.COLOR_YELLOW)
+    pyxel.text(4, 6, f"NIVEAU {state['current_level'] + 1}/3", pyxel.COLOR_WHITE)
+    pyxel.text(92, 6, "R:reset Esc:quit", pyxel.COLOR_WHITE)
+
+
 def get_player(grid):
     for y in range(len(grid)):
         line = grid[y]
@@ -177,34 +185,37 @@ def is_completed(grid):
 
 
 def update():
-    global player_x
-    global player_y
-    global grid
-    old_x = player_x
-    old_y = player_y
+    # si on a gagné, on ne bouge plus
+    if state["completed"] == False:
+        global player_x
+        global player_y
+        global grid
 
-    if pyxel.btnp(pyxel.KEY_UP):
-        player_x, player_y = move(grid, player_x, player_y, 0, -1)
+        old_x = player_x
+        old_y = player_y
 
-    elif pyxel.btnp(pyxel.KEY_DOWN):
-        player_x, player_y = move(grid, player_x, player_y, 0, 1)
+        if pyxel.btnp(pyxel.KEY_UP):
+            player_x, player_y = move(grid, player_x, player_y, 0, -1)
 
-    elif pyxel.btnp(pyxel.KEY_LEFT):
-        player_x, player_y = move(grid, player_x, player_y, -1, 0)
+        elif pyxel.btnp(pyxel.KEY_DOWN):
+            player_x, player_y = move(grid, player_x, player_y, 0, 1)
 
-    elif pyxel.btnp(pyxel.KEY_RIGHT):
-        player_x, player_y = move(grid, player_x, player_y, 1, 0)
+        elif pyxel.btnp(pyxel.KEY_LEFT):
+            player_x, player_y = move(grid, player_x, player_y, -1, 0)
 
-    if old_x != player_x or old_y != player_y:
-        state["move"] += 1
+        elif pyxel.btnp(pyxel.KEY_RIGHT):
+            player_x, player_y = move(grid, player_x, player_y, 1, 0)
 
-    if is_completed(grid):
-        state["completed"] = True
+        if old_x != player_x or old_y != player_y:
+            state["turns"] += 1
+
+        if is_completed(grid):
+            state["completed"] = True
 
     if pyxel.btnp(pyxel.KEY_R):
         grid = load_level(levels[state["current_level"]])
         player_x, player_y = get_player(grid)
-        state["move"] = 0
+        state["turns"] = 0
         state["completed"] = False
 
     if pyxel.btnp(pyxel.KEY_RETURN) and state["completed"]:
@@ -212,25 +223,32 @@ def update():
             state["current_level"] += 1
             grid = load_level(levels[state["current_level"]])
             player_x, player_y = get_player(grid)
-            state["move"] = 0
+            state["turns"] = 0
             state["completed"] = False
 
 
 def draw():
     pyxel.cls(pyxel.COLOR_BLACK)
-    # Bandeau supérieur (HUD)
-    pyxel.rect(0, 0, 160, 15, pyxel.COLOR_BLACK)
-    pyxel.line(0, 15, 160, 15, pyxel.COLOR_CYAN)
-    pyxel.text(50, 6, str(state["move"]), pyxel.COLOR_YELLOW)
-    pyxel.text(4, 6, f"NIVEAU {state['current_level'] + 1}/3", pyxel.COLOR_WHITE)
-    pyxel.text(92, 6, "R:reset Esc:quit", pyxel.COLOR_WHITE)
-    display_grid(grid)
+    draw_HUD()
+
+    draw_grid(grid)
 
     if state["completed"]:
-        pyxel.text(50, 80, "NIVEAU TERMINE !", pyxel.COLOR_YELLOW)
-        pyxel.text(20, 90, "Appuyez sur ENTREE pour continuer", pyxel.COLOR_YELLOW)
-    if state["current_level"] == len(levels) - 1 and state["completed"]:
-        pyxel.text(20, 100, "Vous avez termine tous les niveaux !", pyxel.COLOR_YELLOW)
+        turns = state["turns"]
+        pyxel.rect(5, 74, 149, 27, pyxel.COLOR_BLACK)
+        pyxel.text(
+            29 - len(str(turns)) * 2,
+            80,
+            "Niveau termine en " + str(turns) + " coups !",
+            pyxel.COLOR_YELLOW,
+        )
+
+        if state["current_level"] == len(levels) - 1:
+            pyxel.text(
+                8, 90, "Vous avez termine tous les niveaux !", pyxel.COLOR_YELLOW
+            )
+        else:
+            pyxel.text(15, 90, "Appuyez sur ENTREE pour continuer", pyxel.COLOR_YELLOW)
 
 
 # === main ===
