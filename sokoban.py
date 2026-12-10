@@ -1,3 +1,5 @@
+from importlib.resources import path
+
 import pyxel
 
 TILE = 16
@@ -19,6 +21,13 @@ level_lines = [
     "#   #    #",
     "##########",
 ]
+
+
+def load_level(path):
+    with open(path, "r", encoding="utf-8") as f:
+        lines = f.readlines()
+        print(repr(lines[0]))
+    return load_grid(lines)
 
 
 # charge la Map depuis une liste de ligne vers la grille
