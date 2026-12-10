@@ -1,13 +1,13 @@
 import pyxel
 
 TILE = 16
-
 state = {
     "move": 0
 
 
 
-}
+
+    }
 
 level_lines = [
     "##########",
